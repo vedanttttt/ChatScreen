@@ -1,11 +1,96 @@
-# Sample Snack app
+📱 Chat Interaction Demo — Reanimated 3 & Gestures (Expo)
 
-Open the `App.js` file to start writing some code. You can preview the changes directly on your phone or tablet by scanning the **QR code** or use the iOS or Android emulators. When you're done, click **Save** and share the link!
+This is a minimal Expo React Native app demonstrating smooth chat bubble interactions using Reanimated 3 and gesture handling.
+The project is intentionally small and focused to clearly showcase animation and gesture logic.
 
-When you're ready to see everything that Expo provides (or if you want to use your own editor) you can **Download** your project and use it with [expo cli](https://docs.expo.dev/get-started/installation/#expo-cli)).
+📹 Demo — Screen Recording
 
-All projects created in Snack are publicly available, so you can easily share the link to this project via link, or embed it on a web page with the `<>` button.
+👉 Screen Recording:
+https://drive.google.com/file/d/1xkcW6sGAGbpCd-f8rq2xEM8sdemM2Fax/view?usp=drive_link
 
-If you're having problems, you can tweet to us [@expo](https://twitter.com/expo) or ask in our [forums](https://forums.expo.dev/c/expo-dev-tools/61) or [Discord](https://chat.expo.dev/).
+🚀 Steps to Run the App
+Prerequisites
 
-Snack is Open Source. You can find the code on the [GitHub repo](https://github.com/expo/snack).
+Node.js (>= 16)
+
+npm or yarn
+
+Expo CLI
+
+npm install -g expo-cli
+
+Install & Start
+git clone https://github.com/vedanttttt/ChatScreen.git
+cd ChatScreen
+npm install
+expo start
+
+
+You can then:
+
+Run on an Android emulator
+
+Run on an iOS simulator
+
+Scan the QR code using the Expo Go app
+
+📂 Project Structure
+
+The app is intentionally kept minimal, using only a few files:
+
+App.js            → App entry point
+ChatScreen.js     → Main chat screen layout
+ChatBubble.js     → Individual chat bubble with gestures
+RatingOverlay.js  → Animated overlay shown on interaction
+mockData.js       → Static chat data
+
+🧠 Implementation Details
+🌀 How Reanimated 3 Was Used
+
+Reanimated 3 is used for all animations to ensure smooth, native-driven performance.
+
+Key APIs used:
+
+useSharedValue to store animated values
+
+useAnimatedStyle to connect shared values to styles
+
+withSpring and withTiming for natural animations
+
+Animations run on the UI thread, providing fluid interactions without blocking the JS thread.
+
+Used for:
+
+Chat bubble movement
+
+Overlay visibility and transitions
+
+✋ Gesture Handling Approach
+
+Gestures are implemented using react-native-gesture-handler
+
+Each chat bubble supports pan gestures via:
+
+Gesture.Pan()
+
+GestureDetector
+
+Gesture updates directly modify Reanimated shared values, enabling:
+
+Real-time feedback
+
+Smooth motion
+
+Seamless gesture-to-animation integration
+
+🗂️ State Management Choice
+
+No external state management library (Redux / Zustand) is used.
+
+UI state is handled locally within components
+
+Animated state is managed using Reanimated shared values
+
+Chat messages are provided via static data in mockData.js
+
+This keeps the demo simple and focused.
